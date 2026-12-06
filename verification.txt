@@ -1,0 +1,179 @@
+# InvoiceGuard AI – Verification Log
+
+Developer: Vankrothu Sowjanya
+Testing date: 6 December 2026
+
+## 1. Testing objective
+
+The objective was to verify invoice extraction, calculation accuracy, missing field detection, duplicate detection, scanned image processing and human verification.
+
+Six synthetic invoices were tested using local template extraction and subsequently using Gemini AI.
+
+## 2. Test cases and results
+
+### Test 1: Clean invoice
+
+File: clean.pdf
+
+Expected: Extract invoice details and validate calculations.
+
+Initial result: PASS.
+
+Gemini result:
+- Invoice total: GBP 24.
+- Line item: Paper.
+- Quantity: 2.
+- Unit price: GBP 10.
+- Duplicate warning displayed because the invoice was previously recorded.
+
+Verification: Checked the displayed line items and totals. Final Gemini header comparison remains to be completed.
+
+### Test 2: Duplicate invoice
+
+File: duplicate.pdf
+
+Expected: Detect an invoice that has already been recorded.
+
+Initial result: Duplicate detected.
+
+Gemini result: Potential duplicate warning displayed.
+
+Verification: Checked the duplicate warning and disabled review button. The database identifies previously recorded invoices.
+
+Status: PASS – duplicate warning test.
+
+### Test 3: Wrong total invoice
+
+Expected: Detect an incorrect invoice total.
+
+Initial result: Calculation mismatch and duplicate detected.
+
+Gemini result:
+- Subtotal: GBP 20.
+- Tax: GBP 4.
+- Invoice total: GBP 25.
+- Correct calculated total: GBP 24.
+- Two validation warnings displayed.
+
+Verification: Manually calculated 20 + 4 = 24 and confirmed that the application flagged the incorrect total instead of silently correcting it.
+
+Status: PASS.
+
+### Test 4: Missing invoice number
+
+Expected: Leave the missing invoice number empty and request human review.
+
+Initial result: Missing invoice_number warning.
+
+Gemini result: Missing invoice_number warning displayed.
+
+Verification: Confirmed that the missing field was flagged rather than populated with an invented invoice number.
+
+Status: PASS.
+
+### Test 5: Messy layout invoice
+
+Expected: Extract information from a differently formatted invoice.
+
+Initial result: PARTIAL FAILURE.
+- Vendor was not extracted.
+- Line items were not extracted.
+
+Cause: Local template extraction depended on specific field labels and formatting.
+
+Improvement: Integrated Gemini AI for more flexible invoice extraction.
+
+Gemini result:
+- Vendor: Acme Supplies.
+- Invoice number: A-101.
+- Invoice date: 2026-11-01.
+- Due date: 2026-12-01.
+- Currency: GBP.
+- Subtotal: 20.
+- Tax: 4.
+- Total: 24.
+- Line item: Paper.
+- Duplicate warning displayed.
+
+Verification: Compared extracted information with the original invoice.
+
+Status: PASS after improvement.
+
+### Test 6: Scanned invoice
+
+File: scan.png
+
+Expected: Extract invoice information from an image using OCR and validate the extracted values.
+
+Initial issue: Tesseract was not installed or available in the system PATH.
+
+Resolution: Installed Tesseract and configured the application environment.
+
+Local extraction result: PASS.
+
+Gemini result:
+- Invoice total: GBP 24.
+- Validation issues: 0.
+- Duplicate status: Not detected.
+- Automated checks passed.
+
+Verification: Confirmed successful processing and validation. Final Gemini field-by-field comparison with the original scan remains to be completed.
+
+Status: PASS – automated validation.
+
+## 3. Technical issues encountered
+
+### Issue 1: Tesseract OCR configuration
+
+Problem: Scanned invoice extraction failed because the Tesseract executable was unavailable to the application.
+
+Solution: Installed and configured Tesseract OCR.
+
+Outcome: Scanned invoice processing worked.
+
+### Issue 2: Gemini model unavailable
+
+Problem: The original Gemini model returned a 404 NOT_FOUND error.
+
+Solution: Updated the model configuration to an available Gemini model.
+
+Outcome: Invoice extraction worked after the configuration change.
+
+### Issue 3: Messy invoice extraction
+
+Problem: Local template extraction failed to identify the vendor and line items.
+
+Solution: Added Gemini AI extraction.
+
+Outcome: Previously missing fields were successfully extracted in the tested messy invoice.
+
+## 4. Safety and validation
+
+The application checks:
+- Missing required fields.
+- Duplicate invoices.
+- Subtotal and tax calculations.
+- Line item arithmetic.
+- Invoice and due dates.
+- Human verification before recording a reviewed invoice.
+
+The application does not initiate payments. Passing automated checks does not guarantee that an invoice is accurate or legitimate.
+
+## 5. Known limitations
+
+- Testing was performed on six synthetic invoices, not real council invoices.
+- AI extraction may produce incorrect or incomplete information.
+- Poor-quality scans may reduce OCR accuracy.
+- Gemini requires internet access and a valid API key.
+- API availability and usage limits may affect extraction.
+- Duplicate detection is limited to locally recorded invoices.
+- The application is not integrated with a real council payment system.
+- Production use would require security, privacy, access control and persistent database improvements.
+
+## 6. Conclusion
+
+All six invoice scenarios were executed. The application demonstrated extraction, missing field detection, calculation validation, duplicate detection and scanned invoice processing.
+
+Gemini improved extraction on the tested messy invoice compared with the original template-based approach.
+
+Human verification remains mandatory. Final field-by-field checks for the clean and scanned invoices should be completed before claiming full extraction accuracy.

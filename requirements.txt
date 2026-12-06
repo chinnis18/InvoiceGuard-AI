@@ -1,0 +1,7 @@
+streamlit
+PyMuPDF
+Pillow
+pytesseract
+openai
+google-genai
+pandas

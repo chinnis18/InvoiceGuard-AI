@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+venv/
+
+# API keys and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Local database
+approved.db
+approved.db-*
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Backup files
+app_backup.py
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+engine_backup.py
