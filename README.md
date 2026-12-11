@@ -207,9 +207,3 @@ Duplicate detection only checks invoices recorded in the local database. Free ho
 External AI processing of real council invoices would require appropriate privacy and security approval.
 
 The application never initiates payments.
-
-## Demo: Pending
-
-Live application: To be added after deployment.
-
-Demo video: To be added after recording the 3–5 minute demonstration.
